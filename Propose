@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Proposal</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: #111;
+    }
+    .card {
+      text-align: center;
+      padding: 32px 24px 40px;
+      max-width: 520px;
+      width: 92%;
+    }
+    h1 {
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      margin-bottom: 28px;
+    }
+    .buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+    button {
+      padding: 12px 26px;
+      border-radius: 999px;
+      border: 1px solid #111;
+      background: #fff;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.2s ease;
+    }
+    button:hover { background: #111; color: #fff; }
+    .hidden { display: none; }
+    p {
+      font-size: 18px;
+      line-height: 1.6;
+      margin-top: 24px;
+    }
+    .soft {
+      opacity: 0.9;
+      font-size: 17px;
+    }
+    .again {
+      margin-top: 18px;
+      font-size: 15px;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div id="question">
+      <h1>Will you be my Valentine?</h1>
+      <div class="buttons">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+      </div>
+    </div><div id="yesContent" class="hidden">
+  <h1>Thank you for choosing me ❤️</h1>
+  <p>
+    From the moment you came into my life, everything felt a little brighter.
+    I promise to care for you, respect you, and always choose you.
+    This is just the beginning of our story, and I can’t wait to make countless memories together.
+  </p>
+</div>
+
+<div id="noContent" class="hidden">
+  <h1>It’s okay 💭</h1>
+  <p class="soft">
+    Take your time. Think again. Sometimes the heart needs a little more time to decide.
+    Whenever you’re ready, come back and choose again.
+  </p>
+  <div class="again">I’ll be right here.</div>
+  <div class="buttons" style="margin-top:22px;">
+    <button id="backBtn">Go Back</button>
+  </div>
+</div>
+
+  </div>  <script>
+    const question = document.getElementById('question');
+    const yesContent = document.getElementById('yesContent');
+    const noContent = document.getElementById('noContent');
+
+    document.getElementById('yesBtn').onclick = () => {
+      question.classList.add('hidden');
+      noContent.classList.add('hidden');
+      yesContent.classList.remove('hidden');
+    };
+
+    document.getElementById('noBtn').onclick = () => {
+      question.classList.add('hidden');
+      yesContent.classList.add('hidden');
